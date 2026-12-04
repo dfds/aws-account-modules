@@ -14,7 +14,7 @@ resource "aws_backup_region_settings" "this" {
       "EBS"                              = true
       "EC2"                              = true
       "EFS"                              = true
-      # "EKS"                              = false
+      "EKS"                              = false
       "FSx"                              = false
       "Neptune"                          = false
       "RDS"                              = true
