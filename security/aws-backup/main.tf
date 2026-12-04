@@ -1,6 +1,4 @@
 resource "aws_backup_region_settings" "this" {
-  count = length(var.settings_resource_type_opt_in_preference) > 0 ? 1 : 0
-
   resource_type_opt_in_preference     = merge(
     {
       "Aurora"                           = true
