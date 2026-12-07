@@ -1,7 +1,33 @@
 resource "aws_backup_region_settings" "this" {
-  count = length(var.settings_resource_type_opt_in_preference) > 0 ? 1 : 0
-
-  resource_type_opt_in_preference     = var.settings_resource_type_opt_in_preference
+  resource_type_opt_in_preference     = merge(
+    {
+      "Aurora"                           = true
+      "BackupExternal-MSSQL_DATABASE"    = true
+      "BackupExternal-NAS_FILESYSTEM"    = true
+      "BackupExternal-ORACLEDB_DATABASE" = true
+      "BackupExternal-SERVER_FILESYSTEM" = true
+      "BackupExternal-VMWARE_VM"         = true
+      "CloudFormation"                   = false
+      "DSQL"                             = false
+      "DocumentDB"                       = true
+      "DynamoDB"                         = true
+      "EBS"                              = true
+      "EC2"                              = true
+      "EFS"                              = true
+      "EKS"                              = false
+      "FSx"                              = false
+      "Neptune"                          = false
+      "RDS"                              = true
+      "Redshift"                         = true
+      "Redshift Serverless"              = true
+      "S3"                               = true
+      "SAP HANA on Amazon EC2"           = false
+      "Storage Gateway"                  = false
+      "Timestream"                       = true
+      "VirtualMachine"                   = false
+    },
+    var.settings_resource_type_opt_in_preference
+  )
   resource_type_management_preference = var.resource_type_management_preference
 }
 
